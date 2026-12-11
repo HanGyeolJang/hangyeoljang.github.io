@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Microsoft Clarity — runs only on the live site, not in previews */
+if (/github\.io$/.test(location.hostname)) {
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zr93ta7ixt");
+}
+</script>
 <title>Hangyeol Jang</title>
 <meta name="description" content="Hangyeol Jang — theologian working on disability theology, process thought and Korean theology. CV, writing sample, presentations and media work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -373,6 +383,39 @@ lb.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (lb.hidden) return;
   if (e.key === 'Escape') lb.hidden = true; else if (e.key === 'ArrowLeft') show(cur-1); else if (e.key === 'ArrowRight') show(cur+1); });
 
+}
+
+/* ===== Visitor analytics (Microsoft Clarity custom events) ===== */
+{
+const ev = name => { try { if (window.clarity) window.clarity('event', name); } catch (e) {} };
+// Clicks on downloads, channels, videos and photos
+document.addEventListener('click', e => {
+  const a = e.target.closest('a, button'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.includes('Hangyeol_Jang_CV')) ev('download_cv');
+  else if (h.includes('Writing_Sample')) ev('download_writing_sample');
+  else if (h.includes('ThM_Thesis')) ev('download_thesis');
+  else if (h.includes('@Dr.JangProject')) ev('open_channel_dr_jang_project');
+  else if (h.includes('@HanGyeol_J')) ev('open_channel_hangyeol_j');
+  else if (h.startsWith('mailto:')) ev('click_email');
+  else if (a.classList.contains('player')) ev('play_video_' + (Array.from(document.querySelectorAll('#vids .player')).indexOf(a) + 1));
+  else if (h.includes('youtube.com/watch')) ev('open_video_on_youtube');
+  else if (a.classList.contains('ph')) ev('open_photo_' + (+a.dataset.i + 1));
+}, true);
+// Sections: first view, and "engaged" after 20 seconds on screen
+const secs = ['about','writing','presentations','media','gallery','experience','contact'];
+const time = {}, seen = {}, engaged = {}; let vis = new Set(), last = Date.now();
+const tick = () => { const now = Date.now(), dt = now - last; last = now;
+  if (document.hidden) return;
+  vis.forEach(id => { time[id] = (time[id] || 0) + dt;
+    if (!engaged[id] && time[id] >= 20000) { engaged[id] = 1; ev('engaged_' + id); } }); };
+const io = new IntersectionObserver(es => { tick();
+  es.forEach(x => { const id = x.target.id;
+    if (x.isIntersecting) { vis.add(id); if (!seen[id]) { seen[id] = 1; ev('view_' + id); } } else vis.delete(id); });
+}, { threshold: 0.35 });
+secs.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+const timer = setInterval(tick, 2000);
+document.addEventListener('visibilitychange', () => { last = Date.now(); });
 }
 </script>
 </body>
