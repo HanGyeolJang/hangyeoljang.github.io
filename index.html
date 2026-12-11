@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangyeol Jang</title>
+<meta name="description" content="Hangyeol Jang — theologian working on disability theology, process thought and Korean theology. CV, writing sample, presentations and media work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, quiet, scholarly — few hues, fine detail, air.
+   IDEA: a theologian's folio — calm, printed, precise.
+   PICTURE: the author's portrait, plain rectangle on the ink band.
+   COLOUR and TYPE: deep ink-indigo band, white paper, one vermilion seal accent; EB Garamond titles, Source Sans 3 text.
+   LAYOUT: full-width ink hero with portrait, then calm white sections, sticky section links, footer in ink. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#161b26,#e8ebf2);--soft:light-dark(#555d6e,#a3abbd);
+  --line:light-dark(#e3e6ec,#252d3f);--band:light-dark(#1d2a4a,#151e35);--bandInk:#eef1f8;--seal:#c8361d;
+  --card:light-dark(#f6f7fa,#161d2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond","Noto Serif KR",Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:22px}
+h3{font-size:22px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandInk);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,18px);max-width:none}
+nav .name{font-family:"EB Garamond",serif;font-size:20px;font-weight:600;text-decoration:none;white-space:nowrap;padding:14px 0}
+nav .links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-size:15px;padding:14px 10px;opacity:.82}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:700px){nav .name{display:none}nav .links{margin-left:0}}
+/* hero */
+.hero{background:var(--band);color:var(--bandInk);padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,76px);line-height:1.02}
+.hero .kr{font-family:"Noto Serif KR",serif;font-size:20px;opacity:.75;margin:10px 0 18px}
+.hero .deg{display:block;font-weight:600;margin-bottom:6px}
+.hero p.lead{font-size:19px;max-width:34em;opacity:.92;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:3px;text-decoration:none;font-weight:600;font-size:16px;border:1px solid #ffffff55}
+.btn.primary{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f0b4a8;outline-offset:2px}
+.fig{max-width:340px;width:100%;justify-self:center}
+.portrait{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 22px 48px -18px #000c}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{max-width:240px;order:-1;justify-self:start}}
+/* about */
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.tags{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tags li{padding:12px 16px;background:var(--card);border-left:3px solid var(--seal);border-radius:2px}
+.thesis{margin-top:34px;padding:26px;border:1px solid var(--line);border-radius:4px}
+.thesis h3{font-size:24px;margin:6px 0 12px}
+.thesis ul{margin:12px 0 0;padding-left:20px}
+.label{font-size:14px;color:var(--soft);font-weight:600}
+/* writing */
+.alt{background:var(--card)}
+.paper{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:clamp(20px,3vw,36px)}
+.cover{aspect-ratio:8.5/11;background:#fff;color:#1a1a1a;border:1px solid #d9dce2;box-shadow:0 10px 24px -14px #0006;padding:18px 16px;font-family:"EB Garamond",serif;display:flex;flex-direction:column;gap:8px}
+.cover b{font-size:16px;line-height:1.15}
+.cover i{font-size:12px;color:#555}
+.cover span{display:block;height:4px;background:#e4e6ea;border-radius:2px}
+.cover .seal{margin-top:auto;align-self:flex-end;width:34px;height:34px;background:var(--seal);color:#fff;display:grid;place-items:center;font-family:"Noto Serif KR",serif;font-size:19px;border-radius:3px}
+@media(max-width:640px){.paper{grid-template-columns:1fr}.cover{max-width:200px}}
+.paper h3{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
+.kw{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px;padding:0;list-style:none}
+.kw li{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:20px}
+.btn.ink{background:var(--band);color:#fff;border-color:var(--band)}
+.btn.ghost{color:var(--ink);border-color:var(--line)}
+/* presentations */
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .yr{font-family:"EB Garamond",serif;font-size:22px;color:var(--seal);font-weight:600}
+.tl .t{font-family:"EB Garamond","Noto Serif KR",serif;font-size:20px;line-height:1.3}
+/* videos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px}
+.chans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px}
+.chan{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--seal);border-radius:4px;padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.chan p{margin:8px 0 16px;flex:1}
+.vid{background:var(--bg);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.player{position:relative;aspect-ratio:16/9;background:var(--band) center/cover no-repeat;cursor:pointer;display:block;width:100%;border:0;padding:0;color:#fff}
+.player::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#0008)}
+.player .play{position:absolute;z-index:1;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--seal);display:grid;place-items:center;box-shadow:0 6px 18px #0006}
+.player .play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.player .num{position:absolute;z-index:1;left:14px;bottom:10px;font-family:"EB Garamond",serif;font-size:20px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .meta{padding:14px 16px;line-height:1.35;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.vid .meta a{font-size:15px;font-weight:600;color:var(--seal);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.gal figure{margin:0}
+.gal .ph{display:block;width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:var(--card);border:0;padding:0;cursor:zoom-in}
+.gal .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.gal .ph:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.gal .ph img{transition:none}}
+.lb{position:fixed;inset:0;z-index:20;background:#0b0f19ee;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 64px 20px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 130px);min-height:0;object-fit:contain;border-radius:3px}
+.lb p{color:#e8ebf2;margin:12px 0 0;text-align:center;font-size:15px}
+.lb button{position:absolute;background:#ffffff1a;color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer}
+.lb button:hover{background:#ffffff33}
+.lb .x{top:12px;right:12px}.lb .prev{left:10px;top:50%}.lb .next{right:10px;top:50%}
+@media(max-width:600px){.lb{padding:56px 8px 16px}.lb p{padding:0 56px}.lb .prev,.lb .next{top:auto;bottom:12px}}
+.gal figcaption{font-size:15px;margin-top:8px}
+/* experience */
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px 40px}
+.exp div{padding:16px 0;border-top:1px solid var(--line)}
+.exp b{display:block;font-size:17px}
+.exp .d{font-size:14px;color:var(--soft);white-space:nowrap}
+.lang{margin-top:30px}
+/* contact */
+footer{background:var(--band);color:var(--bandInk)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:end}
+footer h2{margin-bottom:10px}
+footer a.mail{font-size:clamp(20px,3vw,26px);font-family:"EB Garamond",serif;text-underline-offset:6px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a class="name" href="#top">Hangyeol Jang</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#writing">Writing</a><a href="#presentations">Presentations</a><a href="#media">Media</a><a href="#gallery">Gallery</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Hangyeol Jang</h1>
+    <div class="kr">장한결</div>
+    <p class="lead"><span class="deg">Th.M. in Systematic and Cultural Theology, Yonsei University</span>My master’s thesis reconstructed theological ontology through disability theology. I hope to develop this work further in dialogue with process thought and new materialism.</p>
+    <div class="btns">
+      <a class="btn primary" href="files/Hangyeol_Jang_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+      <a class="btn" href="#writing">Writing sample</a>
+    </div>
+  </div>
+  <div class="fig"><img class="portrait" src="images/profile.jpg" alt="Portrait of Hangyeol Jang"></div>
+</div></header>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h2>About</h2>
+      <p>I am a theologian trained in systematic and cultural theology at Yonsei University (Th.M., 2026) and Methodist Theological University (Bachelor of Theology, 2022). My research asks how theological ontology can be rebuilt so that it no longer measures bodies and lives against a single norm.</p>
+      <p>Alongside research, I have served for years as a student pastor in disability-inclusive youth ministry, and I lead worship media production — slides, sound and video.</p>
+      <div class="thesis">
+        <div class="label">Master's thesis · Yonsei University · 2026 · Advisor: Dr. Hohyun Sohn</div>
+        <h3>Reconstructing Theological Ontology for Disability Theology: Focusing on Aquinas's Teleological Ontology and Spinoza's Deteleological Ontology</h3>
+        <ul>
+          <li>Deconstructs traditional ontology and reconstructs a non-normative framework for disability theology.</li>
+          <li>Engages critically with Aquinas's teleology and Spinoza's deteleology.</li>
+          <li>Brings together theology, philosophy and critical disability studies.</li>
+        </ul>
+        <p class="small muted" style="margin:14px 0 16px;font-family:'Noto Serif KR',serif">장애신학을 통한 신학적 존재론 재구성 — 아퀴나스의 목적론적 존재론과 스피노자의 탈목적론적 존재론을 중심으로 · 158 pp. (in Korean)</p>
+        <a class="btn ink" href="files/Hangyeol_Jang_ThM_Thesis.pdf" target="_blank" rel="noopener">Download thesis (PDF)</a>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:16px">Research interests</h3>
+      <ul class="tags">
+        <li>Disability theology</li>
+        <li>Process theology with Korean theology</li>
+        <li>Postcolonial theology</li>
+        <li>Ecofeminist theology and new materialism</li>
+      </ul>
+      <h3 style="margin:30px 0 12px">Education</h3>
+      <p style="margin:0 0 10px"><b>Th.M., Systematic and Cultural Theology</b><br><span class="muted">Yonsei University · 2022–2026</span></p>
+      <p style="margin:0"><b>Bachelor of Theology</b><br><span class="muted">Methodist Theological University · 2018–2022</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="writing"><div class="wrap">
+  <h2>Writing sample</h2>
+  <article class="paper">
+    <div class="cover" aria-hidden="true">
+      <b>Process Theology of the East and West</b>
+      <i>A Comparative Study of Process Theology and the Theology of Change</i>
+      <span></span><span></span><span style="width:80%"></span><span></span><span style="width:60%"></span>
+      <div class="seal">易</div>
+    </div>
+    <div>
+      <h3>Process Theology of the East and West: A Comparative Study of Process Theology and the Theology of Change</h3>
+      <p class="muted small">8 pages · Graduate School, Yonsei University</p>
+      <p>Reads Jung Young Lee's "theology of change," built on the <i>I Ching</i>'s concept of 易, alongside Whiteheadian process theology. The paper asks whether "process" and "change" name the same reality, examines Lee's logic of inclusive, both–and thinking and his image of marginality as ripples moving between centre and edge, and proposes an integrated theology of process across East and West for a hybrid, multicultural society.</p>
+      <ul class="kw"><li>Theology of change</li><li>Process theology</li><li>I Ching</li><li>Philosophy of organism</li><li>Marginality</li></ul>
+      <div class="btns">
+        <a class="btn ink" href="files/Writing_Sample_Process_Theology_East_West.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="presentations"><div class="wrap">
+  <h2>Research presentations</h2>
+  <p class="muted" style="margin-top:-8px">Presented at graduate student-led research study groups at Yonsei University unless noted.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band alt" id="media"><div class="wrap">
+  <h2>Media work</h2>
+  <div class="chans">
+    <article class="chan">
+      <h3>Dr. Jang Project</h3>
+      <div class="muted small">Graduate life and research</div>
+      <p>I started this channel to record my life as a graduate student and the process of my research — reading, writing, presenting and the everyday work in between. I made it hoping it can be of some help to students who come after me and are considering the same path.</p>
+      <a class="btn ink" href="https://www.youtube.com/@Dr.JangProject" target="_blank" rel="noopener">Visit channel ↗</a>
+    </article>
+    <article class="chan">
+      <h3>@HanGyeol_J</h3>
+      <div class="muted small">Ministry, filmmaking and vlogs</div>
+      <p>A second channel that brings together worship and ministry videos, my filming and editing portfolio, and personal vlogs — the hands-on media side of my work in the church and beyond.</p>
+      <a class="btn ink" href="https://www.youtube.com/@HanGyeol_J" target="_blank" rel="noopener">Visit channel ↗</a>
+    </article>
+  </div>
+  <h3 style="margin:40px 0 6px">Graduate life — from Dr. Jang Project</h3>
+  <p class="muted small" style="margin:0 0 22px">Click a tile to play here, or open it on YouTube.</p>
+  <div class="grid" id="vids"></div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+  <h2>Gallery</h2>
+  <p class="muted" style="margin-top:-8px">Moments from research, ministry, service and everyday life. Click a photo to enlarge.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="exp" id="exp"></div>
+  <div class="lang">
+    <h3 style="margin-bottom:8px">Languages and memberships</h3>
+    <p style="margin:0">Korean (native) · Classical Chinese / Hanja (reading and writing) · Hebrew (beginner) · Greek (beginner)<br>Member, Korean Society of Systematic Theology (2026–present)</p>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <h2>Contact</h2>
+    <a class="mail" href="mailto:du8947@gmail.com">du8947@gmail.com</a>
+    <p class="small" style="opacity:.7;margin:10px 0 0">Seoul, Republic of Korea · References available on request</p>
+  </div>
+  <div class="btns">
+    <a class="btn primary" href="files/Hangyeol_Jang_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <a class="btn" href="files/Writing_Sample_Process_Theology_East_West.pdf" target="_blank" rel="noopener">Writing sample (PDF)</a>
+    <a class="btn" href="files/Hangyeol_Jang_ThM_Thesis.pdf" target="_blank" rel="noopener">Thesis (PDF)</a>
+  </div>
+</div>
+<p class="small" style="opacity:.55;text-align:center;margin:40px 0 0">© 2026 Hangyeol Jang</p>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Photo viewer">
+  <img alt="">
+  <p></p>
+  <button class="x" aria-label="Close">×</button>
+  <button class="prev" aria-label="Previous photo">‹</button>
+  <button class="next" aria-label="Next photo">›</button>
+</div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== EDIT HERE: videos (YouTube IDs and titles) ===== */
+const VIDEOS = [
+  {id:'a55Zt6xkXwA', title:'Graduate life, video 1'},
+  {id:'A1aR1jxNqtk', title:'Graduate life, video 2'},
+  {id:'wRiDT8i97XM', title:'Graduate life, video 3'},
+  {id:'9qQwAntLkgY', title:'Graduate life, video 4'},
+];
+
+/* ===== EDIT HERE: photos (put image files in the images/ folder) ===== */
+const PHOTOS = [
+  {src:'images/thesis-colloquium.jpg', caption:'Master’s thesis colloquium, Yonsei University', pos:'50% 40%'},
+  {src:'images/graduation-yonsei.jpg', caption:'Graduating from Yonsei University (Th.M.) with my advisor, Professor Hohyun Sohn', pos:'50% 30%'},
+  {src:'images/catherine-keller.jpg', caption:'With Professor Catherine Keller, Yonsei University', pos:'50% 45%'},
+  {src:'images/study-group.jpg', caption:'Eastern Classics study group reading Seonghak sipdo (聖學十圖)', pos:'50% 40%'},
+  {src:'images/graduation-mtu.jpg', caption:'Graduating from Methodist Theological University, rooted in the Wesleyan tradition', pos:'60% 40%'},
+  {src:'images/chapel-assistant.jpg', caption:'Chapel Assistant, Yonsei University', pos:'50% 62%'},
+  {src:'images/teaching.jpg', caption:'Leading a study group', pos:'40% 30%'},
+  {src:'images/four-chaplains-chapel.jpg', caption:'At the Four Chaplains Memorial Chapel during my service as a chaplain assistant', pos:'50% 70%'},
+  {src:'images/military-training.jpg', caption:'Training during military service, ROK Army', pos:'60% 40%'},
+  {src:'images/leading-worship.jpg', caption:'Worship ministry', pos:'50% 40%'},
+  {src:'images/guitar.jpg', caption:'Worship ministry', pos:'45% 35%'},
+  {src:'images/drums.jpg', caption:'Worship ministry', pos:'40% 40%'},
+  {src:'images/sound-console.jpg', caption:'Media ministry', pos:'50% 35%'},
+  {src:'images/youth-worship.jpg', caption:'Leading a multisensory worship service where people with and without disabilities worship together', pos:'30% 50%'},
+  {src:'images/youth-program.jpg', caption:'Local tour guide for children from single-parent and low-income families', pos:'50% 50%'},
+  {src:'images/program-planning.jpg', caption:'Tour program coordinator, Smaller Travel SPO Co., Ltd.', pos:'50% 40%'},
+  {src:'images/student-council.jpg', caption:'Head of Academic Affairs, Methodist Theological University Student Council', pos:'50% 50%'},
+  {src:'images/running-crew.jpg', caption:'University running crew, 2025', pos:'50% 50%'},
+];
+
+const TALKS = [
+  ['2026','Master’s Thesis Colloquium','Reconstructing Theological Ontology for Disability Theology: Focusing on Aquinas’s Teleological Ontology and Spinoza’s Deteleological Ontology'],
+  ['2025','Theological Aesthetics Study Group','Augustine’s Aesthetic Theodicy and Its Critiques'],
+  ['2025','Disability Theology Study Group','Questioning the Meaning of Disability: Preliminary Reflections on Constructing Disability Theology through a Theology of Culture'],
+  ['2024','Eastern Classics and Christian Theology Study Group','Process Thought in East and West: A Comparative Study of Process Theology and the Theology of Change'],
+  ['2024','Process Theology Study Group','A Theodicy of the Relational God: Process Theology and Amipotence'],
+  ['2024','Eastern Classics Study Group','Pursuing Learning Through Gyeong (敬, Reverence) and Gyeong (經, Classics): Focusing on the Sohak (小學) and Daehak (大學) in Seonghak sipdo (聖學十圖)'],
+  ['2024','Decolonial Theology Study Group','De-Centering: A Perspective on Korean Decolonial Theology through Jung-Young Lee’s Concept of Marginality'],
+  ['2021','Neuroscience and Religion Study Group (faculty-supervised), Methodist Theological University','Religious Experience from a Neuroscience Perspective: Focusing on Andrew Newberg’s Neurotheology and Rodolfo Llinás’s Concept of Dreaming Machine'],
+];
+
+const EXP = [
+  ['Student Pastor, Yangkwang Methodist Church','Jan 2024 – present','Disability-inclusive youth ministry; praise team; worship media production.'],
+  ['Teaching Assistant, University College, Yonsei University','Mar – Aug 2026','Christianity and Modern Society (YCA1102-09): lecture support, weekly discussion sessions, assessment.'],
+  ['Chaplaincy Assistant, Office of the Chaplaincy, Yonsei University','Sep 2024 – Feb 2025','Designed worship slides and event posters for university chapel services.'],
+  ['Chapel Assistant, Yonsei University','Mar – Aug 2024','Course platform and academic administration; supervised student workers.'],
+  ['Chaplain Assistant, 2nd Armored Brigade, ROK Army','Apr 2022 – Oct 2023','Multi-faith worship support, pastoral counseling and chapel administration.'],
+  ['Student Pastor, Yesan First Methodist Church','Jan 2018 – Dec 2021','Youth ministry, worship team leadership and media ministry.'],
+  ['Head of Academic Affairs, MTU Student Council','Mar 2019 – Feb 2020','Led the annual academic festival and thematic seminars.'],
+  ['Volunteer Staff, Areumdawunjib','2014 – 2018','Co-facilitated monthly arts and cultural education for residents with developmental disabilities.'],
+];
+
+document.getElementById('tl').innerHTML = TALKS.map(([y,g,t]) =>
+  `<li><div class="yr">${esc(y)}</div><div><div class="t">“${esc(t)}”</div><div class="muted small">${esc(g)}</div></div></li>`).join('');
+
+document.getElementById('exp').innerHTML = EXP.map(([r,d,x]) =>
+  `<div><b>${esc(r)}</b><span class="d">${esc(d)}</span><p style="margin:6px 0 0">${esc(x)}</p></div>`).join('');
+
+document.getElementById('vids').innerHTML = VIDEOS.map((v,i) =>
+  `<div class="vid">
+     <button class="player" data-id="${esc(v.id)}" aria-label="Play ${esc(v.title)}" style="background-image:url('https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg')">
+       <span class="play"></span><span class="num">${String(i+1).padStart(2,'0')}</span>
+     </button>
+     <div class="meta"><span class="vt" data-id="${esc(v.id)}">${esc(v.title)}</span><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+   </div>`).join('');
+
+/* Titles load automatically from YouTube, so the site follows any title you change there.
+   If the lookup fails, the titles in VIDEOS above are shown instead. */
+const titleOf = id => {
+  const u = encodeURIComponent('https://www.youtube.com/watch?v=' + id);
+  const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(d => d && d.title ? d.title : Promise.reject());
+  return get('https://www.youtube.com/oembed?format=json&url=' + u).catch(() => get('https://noembed.com/embed?url=' + u));
+};
+document.querySelectorAll('#vids .vt').forEach(el => {
+  titleOf(el.dataset.id).then(t => {
+    el.textContent = t;
+    const b = el.closest('.vid').querySelector('.player'); if (b) b.setAttribute('aria-label', 'Play ' + t);
+  }).catch(() => {});
+});
+
+document.getElementById('vids').addEventListener('click', e => {
+  const b = e.target.closest('.player'); if (!b || b.querySelector('iframe')) return;
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.id) + '?autoplay=1&rel=0';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.title = 'Video player'; f.allowFullscreen = true;
+  b.innerHTML = ''; b.appendChild(f);
+});
+
+const gal = document.getElementById('gal');
+gal.innerHTML = PHOTOS.map((p,i) =>
+  `<figure><button class="ph" data-i="${i}" aria-label="Enlarge: ${esc(p.caption)}"><img src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy" style="object-position:${esc(p.pos||'50% 50%')}"></button><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+let cur = 0;
+const show = i => { cur = (i + PHOTOS.length) % PHOTOS.length; lbImg.src = PHOTOS[cur].src; lbImg.alt = PHOTOS[cur].caption; lbCap.textContent = PHOTOS[cur].caption + '  ·  ' + (cur+1) + ' / ' + PHOTOS.length; };
+gal.addEventListener('click', e => { const b = e.target.closest('.ph'); if (!b) return; show(+b.dataset.i); lb.hidden = false; lb.querySelector('.x').focus(); });
+lb.addEventListener('click', e => {
+  if (e.target.closest('.prev')) show(cur-1); else if (e.target.closest('.next')) show(cur+1);
+  else if (e.target.closest('.x') || e.target === lb) lb.hidden = true;
+});
+document.addEventListener('keydown', e => { if (lb.hidden) return;
+  if (e.key === 'Escape') lb.hidden = true; else if (e.key === 'ArrowLeft') show(cur-1); else if (e.key === 'ArrowRight') show(cur+1); });
+
+}
+</script>
+</body>
+</html>
